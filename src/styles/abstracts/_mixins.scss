@@ -1,0 +1,9 @@
+@mixin sticky-sidebar {
+    padding: 1.5rem;
+    position: sticky;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    height: 100vh;
+    z-index: 10;
+}

@@ -1,0 +1,21 @@
+@use '../abstracts/variables' as *;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    // outline: 1px solid red;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: $bg;
+    color: $text;
+}
+
+/* Cursor spotlight effect */
+

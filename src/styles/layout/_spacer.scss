@@ -1,0 +1,22 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.spacer {
+    display: none;
+
+    @media (min-width: 1024px) {
+        // flex: 0 0 20%;
+        width: 20%;
+        background: $bg;
+        // padding: 1.5rem;
+        // position: sticky;
+        // display: flex;
+        // flex-direction: column;
+        // gap: 2rem;
+        // height: 100vh;
+        // z-index: 10;
+        @include sticky-sidebar;
+        top: 0;
+        right: 0;
+    }
+}

@@ -1,0 +1,25 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+// import './index.css'
+import './styles/main.scss'
+import App from './App.jsx'
+
+/* Cursor spotlight effect */
+document.addEventListener("mousemove", (event) => {
+    let elem = document.querySelector('.cursor-glow');
+    if (elem) {
+        // Hitung offset dynamically berdasarkan ukuran actual element
+        let offsetX = elem.offsetWidth / 2;
+        let offsetY = elem.offsetHeight / 2;
+        let mousex = event.clientX - offsetX;
+        let mousey = event.clientY - offsetY;
+        elem.style.left = mousex + 'px';
+        elem.style.top = mousey + 'px';
+    }
+});
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
