@@ -66,6 +66,27 @@
         margin-top: 0;
     }
 
+    &__links {
+        display: flex;
+        gap: 1rem;
+        list-style: none;
+        padding: 0;
+        margin: 0.5rem 0 0;
+
+        a {
+            display: inline-block;
+            padding-block: 0.5rem; // area tap, penting di mobile
+            color: $text;
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+
+            &:hover,
+            &:focus-visible {
+                color: $accent;
+            }
+        }
+    }
+
     // Responsive: mobile ke vertical layout
     @media (max-width: 768px) {
         flex-direction: column;
