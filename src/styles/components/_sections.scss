@@ -1,6 +1,6 @@
 @use "../abstracts/variables" as *;
-@import url("https://fonts.cdnfonts.com/css/lt-binary-neue");
-@import url("https://fonts.cdnfonts.com/css/jumbotron");
+// @import url("https://fonts.cdnfonts.com/css/lt-binary-neue");
+// @import url("https://fonts.cdnfonts.com/css/jumbotron");
 
 .section {
     // margin-bottom: 4rem;
@@ -13,7 +13,7 @@
         margin-bottom: 1rem;
         opacity: 0.8;
         // font-family: 'LT Binary Neue', sans-serif !important;
-        font-family: "JUMBOTRON", sans-serif !important;
+        font-family: "JUMBOTRON", sans-serif;
         letter-spacing: 2px;
         text-decoration: underline 0.25rem;
         text-underline-offset: 0.5rem;

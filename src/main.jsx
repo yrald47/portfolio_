@@ -1,5 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import '@fontsource/fira-code/400.css'
+import '@fontsource/fira-code/600.css'
+import '@fontsource/fira-code/700.css'
 // import './index.css'
 import './styles/main.scss'
 import App from './App.jsx'
