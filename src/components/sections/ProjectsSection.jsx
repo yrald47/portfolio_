@@ -1,7 +1,7 @@
-import TechStack from '../TechStack';
-import project1Img from '@assets/images/projects/project_1.png';
-import project2Img from '@assets/images/projects/project_2.png';
-import project3Img from '@assets/images/projects/project_3.png';
+import TechStack from "../TechStack";
+import project1Img from "@assets/images/projects/project_1.png";
+import project2Img from "@assets/images/projects/project_2.png";
+import project3Img from "@assets/images/projects/project_3.png";
 
 const ProjectsSection = () => {
     const projects = [
@@ -11,6 +11,16 @@ const ProjectsSection = () => {
             title: "24 Game Multiplayer",
             desc: "Multiplayer math game built with real-time communication.",
             tech: ["React", "Node.js", "Socket.IO", "Zustand"],
+            links: [
+                {
+                    label: "Visit",
+                    href: "https://whocanmake24.my.id/",
+                },
+                {
+                    label: "Source",
+                    href: "https://github.com/yrald47/who-can-make24",
+                },
+            ],
         },
         {
             id: 2,
@@ -18,6 +28,16 @@ const ProjectsSection = () => {
             title: "Pokemen API",
             desc: "Card view pokemen app using Pokemen API with search and filter functionality.",
             tech: ["React", "Lazy Loading", "Intersection Observer", "NextJS"],
+            links: [
+                {
+                    label: "Visit",
+                    href: "https://yrald47.github.io/choose-your-poke/",
+                },
+                {
+                    label: "Source",
+                    href: "https://github.com/yrald47/choose-your-poke",
+                },
+            ],
         },
         {
             id: 3,
@@ -25,6 +45,16 @@ const ProjectsSection = () => {
             title: "Portfolio Website",
             desc: "Personal portfolio website to showcase projects and skills.",
             tech: ["React", "Node.js", "Lazy Loading", "Intersection Observer"],
+            links: [
+                {
+                    label: "Visit",
+                    href: "https://portfolio-nu-eight-69.vercel.app",
+                },
+                {
+                    label: "Source",
+                    href: "https://github.com/yrald47/portfolio_",
+                },
+            ],
         },
     ];
 
@@ -38,6 +68,20 @@ const ProjectsSection = () => {
                     <div className="project-card__content">
                         <h3 className="project-card__title">{project.title}</h3>
                         <p className="project-card__desc">{project.desc}</p>
+                        <ul className="project-card__links">
+                            {project.links.map(({ label, href }) => (
+                                <li key={label}>
+                                    <a
+                                        href={href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`${label}: ${project.title}`}
+                                    >
+                                        {label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
                         <TechStack items={project.tech} />
                     </div>
                 </li>

@@ -1,5 +1,5 @@
 import React from 'react';
-import {useEffect, useState} from 'react';
+import {useEffect} from 'react';
 
 const Section = ({ id, title, Component, componentProps, infoTooltip }) => {
     const [showInfo, setShowInfo] = React.useState(false);
