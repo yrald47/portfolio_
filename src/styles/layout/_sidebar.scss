@@ -150,12 +150,14 @@
     svg {
         display: block;
         color: inherit;
+        width: 1.5rem;
+        height: 1.5rem;
     }
 
     &:hover,
     &:focus {
         background: rgba(255, 255, 255, 0.04);
-        color: #fff;
+        color: $accent;
         transform: translateY(-2px);
     }
 }
