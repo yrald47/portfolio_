@@ -1,5 +1,5 @@
 import MiniProfile from "./MiniProfile";
-import {GithubIcon, LinkedInIcon, InstagramIcon} from "./icons";
+import {GithubIcon, LinkedInIcon} from "./icons";
 import { useActiveSection } from "../hooks/useActiveSection";
 
 const Sidebar = () => {
