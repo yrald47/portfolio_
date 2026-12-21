@@ -1,38 +1,42 @@
 import { useState, useEffect } from "react";
 
+const LINE_RATIO = 0.15; // garis referensi: 15% dari atas viewport
+const BOTTOM_TOLERANCE = 100; // px dari dasar halaman yang dianggap "mentok"
+
 export const useActiveSection = () => {
     const [activeSection, setActiveSection] = useState(null);
 
     useEffect(() => {
-        // Get semua section elements
-        const sections = document.querySelectorAll("section[id]");
+        const sections = [...document.querySelectorAll("section[id]")];
+        if (!sections.length) return;
 
-        // Setup Intersection Observer
-        const observerOptions = {
-            root: null,
-            rootMargin: "0px 0px -20% 0px",
-            threshold: 0.5,
+        const update = () => {
+            const atBottom =
+                window.scrollY > 0 &&
+                window.innerHeight + window.scrollY >=
+                    document.documentElement.scrollHeight - BOTTOM_TOLERANCE;
+            const line = window.innerHeight * LINE_RATIO;
+            const current = atBottom
+                ? sections.at(-1)
+                : (sections
+                    .filter((s) => s.getBoundingClientRect().top <= line)
+                    .at(-1) ?? sections[0]);
+            setActiveSection(current.id);
         };
 
-        const observerCallback = (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    setActiveSection(entry.target.id);
-                }
-            });
+        let frame = 0;
+        const onScroll = () => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(update);
         };
 
-        const observer = new IntersectionObserver(
-            observerCallback,
-            observerOptions,
-        );
-
-        // Observe semua section
-        sections.forEach((section) => observer.observe(section));
-
-        // Cleanup
+        onScroll(); // hitung awal
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
         return () => {
-            sections.forEach((section) => observer.unobserve(section));
+            cancelAnimationFrame(frame);
+            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("resize", onScroll);
         };
     }, []);
 

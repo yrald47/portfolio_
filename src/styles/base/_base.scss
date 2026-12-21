@@ -11,6 +11,12 @@ html, body {
     height: 100%;
 }
 
+html {
+    @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+    }
+}
+
 body {
     font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
     background: $bg;
