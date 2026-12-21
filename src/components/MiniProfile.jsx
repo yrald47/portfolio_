@@ -1,4 +1,4 @@
-import avatar from '@assets/images/avatar_aang.jpg';
+import avatar from '@assets/images/myavatar.png';
 const MiniProfile = () => {
     return (
         <div className="sidebar__profile">
