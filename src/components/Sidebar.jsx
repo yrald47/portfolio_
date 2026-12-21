@@ -1,15 +1,15 @@
 import MiniProfile from "./MiniProfile";
-import {GithubIcon, LinkedInIcon} from "./icons";
+import {GithubIcon, LinkedInIcon, CodeIcon, BriefcaseIcon, ThunderIcon} from "./icons";
 import { useActiveSection } from "../hooks/useActiveSection";
 
 const Sidebar = () => {
     const activeSection = useActiveSection();
 
     const navigationItems = [
-        { id: 'profile', label: "Profile", href: "#profile" },
-        { id: 'projects', label: "Projects", href: "#projects" },
-        { id: 'experience', label: "Experience", href: "#experience" },
-        { id: 'skills', label: "Skills", href: "#skills" },
+        { id: 'profile', label: "Profile", href: "#profile", Icon: GithubIcon },
+        { id: 'projects', label: "Projects", href: "#projects", Icon: CodeIcon },
+        { id: 'experience', label: "Experience", href: "#experience", Icon: BriefcaseIcon },
+        { id: 'skills', label: "Skills", href: "#skills", Icon: ThunderIcon },
     ];
 
     const socials = [
@@ -35,6 +35,8 @@ const Sidebar = () => {
                         <li key={item.id} className="sidebar__item">
                             <a
                                 href={item.href}
+                                aria-label={item.label}
+                                aria-current={activeSection === item.id ? "location" : undefined}
                                 className={`sidebar__link ${
                                     activeSection === item.id
                                         ? "sidebar__link--active"
@@ -42,7 +44,8 @@ const Sidebar = () => {
                                 }`}
                             >
                                 <span className="sidebar__circle"></span>
-                                {item.label}
+                                <item.Icon className="sidebar__icon" />
+                                <span className="sidebar__label">{item.label}</span>
                             </a>
                         </li>
                     ))}

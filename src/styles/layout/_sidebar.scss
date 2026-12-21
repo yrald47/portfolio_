@@ -5,13 +5,20 @@
     display: none;
 
     &__profile {
-        text-align: left;
+        text-align: center;
         display: flex;
-        justify-content: space-between;
+        // justify-content: space-between;
         align-items: center;
+        flex-direction: column;
         gap: 1rem;
         // justify-content: space-between;
         // align-items: middle;
+
+        @media (min-width: 1100px) {
+            flex-direction: row;
+            justify-content: space-between;
+            text-align: left;
+        }
 
         & img {
             width: 6rem;
@@ -28,6 +35,10 @@
             font-size: 1rem;
             color: $text;
         }
+    }
+
+    &__icon {
+        display: none; // sementara, dinyalakan di langkah SCSS mobile
     }
 
     @media (min-width: 768px) {
