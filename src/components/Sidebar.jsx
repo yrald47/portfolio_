@@ -36,16 +36,23 @@ const Sidebar = () => {
                             <a
                                 href={item.href}
                                 aria-label={item.label}
-                                aria-current={activeSection === item.id ? "location" : undefined}
+                                aria-current={
+                                    activeSection === item.id
+                                        ? "location"
+                                        : undefined
+                                }
                                 className={`sidebar__link ${
                                     activeSection === item.id
                                         ? "sidebar__link--active"
                                         : ""
                                 }`}
                             >
-                                <span className="sidebar__circle"></span>
-                                <item.Icon className="sidebar__icon" />
-                                <span className="sidebar__label">{item.label}</span>
+                                <span className="sidebar__circle">
+                                    <item.Icon className="sidebar__icon" />
+                                </span>
+                                <span className="sidebar__label">
+                                    {item.label}
+                                </span>
                             </a>
                         </li>
                     ))}
