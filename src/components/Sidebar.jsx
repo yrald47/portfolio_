@@ -1,5 +1,5 @@
 import MiniProfile from "./MiniProfile";
-import {AvatarIcon, LinkedInIcon, CodeIcon, BriefcaseIcon, ThunderIcon} from "./icons";
+import {GithubIcon, AvatarIcon, LinkedInIcon, CodeIcon, BriefcaseIcon, ThunderIcon} from "./icons";
 import { useActiveSection } from "../hooks/useActiveSection";
 
 const Sidebar = () => {
@@ -23,7 +23,7 @@ const Sidebar = () => {
             id: "github",
             href: "https://github.com/yrald47",
             label: "GitHub",
-            Icon: AvatarIcon,
+            Icon: GithubIcon,
         },
     ];
     return (
