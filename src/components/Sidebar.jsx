@@ -1,12 +1,12 @@
 import MiniProfile from "./MiniProfile";
-import {GithubIcon, LinkedInIcon, CodeIcon, BriefcaseIcon, ThunderIcon} from "./icons";
+import {AvatarIcon, LinkedInIcon, CodeIcon, BriefcaseIcon, ThunderIcon} from "./icons";
 import { useActiveSection } from "../hooks/useActiveSection";
 
 const Sidebar = () => {
     const activeSection = useActiveSection();
 
     const navigationItems = [
-        { id: 'profile', label: "Profile", href: "#profile", Icon: GithubIcon },
+        { id: 'profile', label: "Profile", href: "#profile", Icon: AvatarIcon },
         { id: 'projects', label: "Projects", href: "#projects", Icon: CodeIcon },
         { id: 'experience', label: "Experience", href: "#experience", Icon: BriefcaseIcon },
         { id: 'skills', label: "Skills", href: "#skills", Icon: ThunderIcon },
@@ -23,7 +23,7 @@ const Sidebar = () => {
             id: "github",
             href: "https://github.com/yrald47",
             label: "GitHub",
-            Icon: GithubIcon,
+            Icon: AvatarIcon,
         },
     ];
     return (
