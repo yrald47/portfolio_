@@ -56,6 +56,7 @@ export const CodeIcon = (props) => (
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 122.88 91.26"
         aria-hidden="true"
+        data-solid="true"
         {...props}
     >
         <path
