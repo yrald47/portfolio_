@@ -2,6 +2,7 @@ import TechStack from "../TechStack";
 import project1Img from "@assets/images/projects/project_1.png";
 import project2Img from "@assets/images/projects/project_2.png";
 import project3Img from "@assets/images/projects/project_3.png";
+import project4Img from "@assets/images/projects/project_4.png";
 
 const ProjectsSection = () => {
     const projects = [
@@ -53,6 +54,29 @@ const ProjectsSection = () => {
                 {
                     label: "Source",
                     href: "https://github.com/yrald47/portfolio_",
+                },
+            ],
+        },
+        {
+            id: 4,
+            img: project4Img,
+            title: "Neru Coffee Landing Page",
+            desc: "NERU Coffee is a mobile-first profile website for a local coffee shop in Makassar, designed to showcase the brand and drive foot traffic. It features a categorized menu catalog, an interactive photo gallery, an FAQ section, and direct integrations with WhatsApp and Google Maps for seamless customer inquiries and navigation.",
+            tech: [
+                "Javascript",
+                "Intersection Observer",
+                "Native Pointer Events",
+                "requestAnimationFrame",
+                "JSON-LD LocalBusiness SEO",
+            ],
+            links: [
+                {
+                    label: "Visit",
+                    href: "https://nerucoffee.pages.dev/",
+                },
+                {
+                    label: "Source",
+                    href: "https://github.com/yrald47/nerucoffee",
                 },
             ],
         },
