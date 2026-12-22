@@ -3,7 +3,8 @@
 .main {
     flex: 1;
     padding: 1.5rem;
-    padding-bottom: calc(1.5rem + #{$bottom-nav-height} + env(safe-area-inset-bottom));
+    // padding-bottom: calc(1.5rem + #{$bottom-nav-height} + env(safe-area-inset-bottom));
+    padding-bottom: calc(1.5rem + #{$bottom-nav-height} + #{$bottom-nav-gap} + env(safe-area-inset-bottom));
     @media (min-width: 768px) { padding-bottom: 1.5rem; }
     overflow-y: auto;
 }

@@ -8,6 +8,9 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
     plugins: [react()],
+    server: {
+        host: true, // Otomatis membuka akses ke jaringan Wi-Fi
+    },
     resolve: {
         alias: {
             "@assets": path.resolve(__dirname, "./src/assets"),
