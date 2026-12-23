@@ -1,3 +1,5 @@
+import SocialLinks from "../SocialLinks";
+
 const ProfileSection = () => {
     return (
         <>
@@ -17,6 +19,7 @@ const ProfileSection = () => {
                 the surface and translating that knowledge into clean,
                 performant, and scalable code that makes real impact.
             </p>
+            <SocialLinks className="profile-socials"/>
         </>
     );
 };

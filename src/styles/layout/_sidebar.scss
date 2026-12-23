@@ -297,20 +297,20 @@
 }
 
 /* Sidebar footer (social links) */
-.sidebar__footer {
-    margin-top: auto; /* push to bottom of sticky sidebar */
-    display: none;
-    gap: 0.75rem;
-    align-items: center;
-    padding-top: 0.5rem;
-    background-color: $border;
-    border-radius: 0.25rem;
-    padding: 0.1rem 0.5rem;
+// .sidebar__footer {
+//     margin-top: auto; /* push to bottom of sticky sidebar */
+//     display: none;
+//     gap: 0.75rem;
+//     align-items: center;
+//     padding-top: 0.5rem;
+//     background-color: $border;
+//     border-radius: 0.25rem;
+//     padding: 0.1rem 0.5rem;
 
-    @media (min-width: 768px) {
-        display: flex;
-    }
-}
+//     @media (min-width: 768px) {
+//         display: flex;
+//     }
+// }
 
 .sidebar__social {
     display: inline-flex;
@@ -347,4 +347,25 @@
         width: 38px;
         height: 38px;
     }
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.sidebar__socials {
+    display: none; // tanpa ini ikon bocor di mobile, karena .sidebar hanya width: 0
+    @media (min-width: 768px) {
+        display: flex;
+        margin-top: -1rem; // mengimbangi gap 2rem milik sidebar
+    }
+}
+
+.profile-socials {
+    clear: both; // turun di bawah foto yang di-float
+    justify-content: flex-start;
+    margin-bottom: 1rem;
+    @media (min-width: 768px) { display: none; }
 }
