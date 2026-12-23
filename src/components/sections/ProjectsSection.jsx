@@ -1,8 +1,8 @@
 import TechStack from "../TechStack";
-import project1Img from "@assets/images/projects/project_1.png";
-import project2Img from "@assets/images/projects/project_2.png";
-import project3Img from "@assets/images/projects/project_3.png";
-import project4Img from "@assets/images/projects/project_4.png";
+import project1Img from "@assets/images/projects/project_1.webp";
+import project2Img from "@assets/images/projects/project_2.webp";
+import project3Img from "@assets/images/projects/project_3.webp";
+import project4Img from "@assets/images/projects/project_4.webp";
 
 const ProjectsSection = () => {
     const projects = [
