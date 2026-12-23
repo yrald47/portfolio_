@@ -1,8 +1,7 @@
 import avatar from '@assets/images/myavatar.png';
-const MiniProfile = () => {
+const MiniProfile = ({ className = "sidebar__profile" }) => {
     return (
-        <div className="sidebar__profile">
-            {/* <div className="sidebar__avatar"></div> */}
+        <div className={className}>
             <img src={avatar} alt="avatar" className="sidebar__avatar" />
 
             <div className="sidebar__identity">

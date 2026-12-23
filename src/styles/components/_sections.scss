@@ -30,6 +30,34 @@
     }
 }
 
+.profile-card {
+    float: left;
+    width: clamp(5.5rem, 28vw, 7rem);
+    margin: 0 0.75rem 0.5rem 0;
+    text-align: center;
+
+    img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    h2 {
+        font-size: 1rem;
+        margin: 0.5rem 0 0.25rem;
+    }
+    p {
+        margin: 0;
+        font-size: 0.75rem;
+        opacity: 0.8;
+    }
+
+    @media (min-width: 768px) {
+        display: none;
+    }
+}
+
 .tooltip-overlay {
     position: fixed;
     inset: 0;

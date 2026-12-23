@@ -297,26 +297,28 @@
 }
 
 /* Sidebar footer (social links) */
-.sidebar__footer {
-    margin-top: auto; /* push to bottom of sticky sidebar */
-    display: none;
-    gap: 0.75rem;
-    align-items: center;
-    padding-top: 0.5rem;
-    background-color: $border;
-    border-radius: 0.25rem;
-    padding: 0.1rem 0.5rem;
+// .sidebar__footer {
+//     margin-top: auto; /* push to bottom of sticky sidebar */
+//     display: none;
+//     gap: 0.75rem;
+//     align-items: center;
+//     padding-top: 0.5rem;
+//     background-color: $border;
+//     border-radius: 0.25rem;
+//     padding: 0.1rem 0.5rem;
 
-    @media (min-width: 768px) {
-        display: flex;
-    }
-}
+//     @media (min-width: 768px) {
+//         display: flex;
+//     }
+// }
 
 .sidebar__social {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
+    // width: 42px;
+    min-width: 42px;
+    padding-inline: 0.5rem;
     height: 42px;
     color: $text;
     background: transparent;
@@ -341,10 +343,57 @@
     }
 }
 
+.sidebar__social-label {
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+
+    @media (min-width: 768px) {
+        max-width: 0;
+        margin-left: 0;
+        overflow: hidden;
+        opacity: 0;
+    }
+
+    @media (min-width: 1100px) {
+        .sidebar__social:hover &,
+        .sidebar__social:focus-visible & {
+            max-width: 6rem;
+            margin-left: 0.5rem;
+            opacity: 1;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: max-width 0.25s ease, margin-left 0.25s ease, opacity 0.2s ease;
+    }
+}
+
 /* smaller buttons on narrower sidebars */
 @media (min-width: 768px) and (max-width: 1024px) {
     .sidebar__social {
-        width: 38px;
+        min-width: 38px;
         height: 38px;
     }
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.sidebar__socials {
+    display: none; // tanpa ini ikon bocor di mobile, karena .sidebar hanya width: 0
+    @media (min-width: 768px) {
+        display: flex;
+        margin-top: -1rem; // mengimbangi gap 2rem milik sidebar
+    }
+}
+
+.profile-socials {
+    clear: both; // turun di bawah foto yang di-float
+    justify-content: flex-start;
+    margin-bottom: 1rem;
+    @media (min-width: 768px) { display: none; }
 }

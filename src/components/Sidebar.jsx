@@ -1,6 +1,7 @@
 import MiniProfile from "./MiniProfile";
-import {GithubIcon, AvatarIcon, LinkedInIcon, CodeIcon, BriefcaseIcon, ThunderIcon} from "./icons";
+import {AvatarIcon, CodeIcon, BriefcaseIcon, ThunderIcon} from "./icons";
 import { useActiveSection } from "../hooks/useActiveSection";
+import SocialLinks from "./SocialLinks";
 
 const Sidebar = () => {
     const activeSection = useActiveSection();
@@ -12,23 +13,24 @@ const Sidebar = () => {
         { id: 'skills', label: "Skills", href: "#skills", Icon: ThunderIcon },
     ];
 
-    const socials = [
-        {
-            id: "linkedin",
-            href: "https://www.linkedin.com/in/yudha-restu-alditya-20347b142/",
-            label: "LinkedIn",
-            Icon: LinkedInIcon,
-        },
-        {
-            id: "github",
-            href: "https://github.com/yrald47",
-            label: "GitHub",
-            Icon: GithubIcon,
-        },
-    ];
+    // const socials = [
+    //     {
+    //         id: "linkedin",
+    //         href: "https://www.linkedin.com/in/yudha-restu-alditya-20347b142/",
+    //         label: "LinkedIn",
+    //         Icon: LinkedInIcon,
+    //     },
+    //     {
+    //         id: "github",
+    //         href: "https://github.com/yrald47",
+    //         label: "GitHub",
+    //         Icon: GithubIcon,
+    //     },
+    // ];
     return (
         <aside className="sidebar">
             <MiniProfile />
+            <SocialLinks className="sidebar__socials" />
             <nav className="sidebar__nav">
                 <ul className="sidebar__menu">
                     {navigationItems.map((item) => (
@@ -59,7 +61,7 @@ const Sidebar = () => {
                 </ul>
             </nav>
 
-            <div className="sidebar__footer" aria-label="Social links">
+            {/* <div className="sidebar__footer" aria-label="Social links">
                 {socials.map((s) => (
                     <a
                         key={s.id}
@@ -73,7 +75,7 @@ const Sidebar = () => {
                         <s.Icon />
                     </a>
                 ))}
-            </div>
+            </div> */}
         </aside>
     );
 }
