@@ -1,0 +1,127 @@
+@use "../abstracts/variables" as *;
+
+.drawer {
+    --panel-w: 11rem;
+    position: fixed;
+    // top: 50%;
+    top: clamp(6rem, var(--drawer-y), calc(100% - 11rem));
+    right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    transform: translate(var(--panel-w), -50%);
+
+    &--open {
+        transform: translate(0, -50%);
+    }
+
+    &__handle,
+    &__panel {
+        background: $bg;
+        border: 1px solid $border;
+        border-right: 0;
+        color: $text;
+    }
+
+    &__handle {
+        width: 1.5rem;
+        height: 3.5rem;
+        padding: 0;
+        border-radius: 0.75rem 0 0 0.75rem;
+        cursor: pointer;
+        touch-action: none; // supaya browser tidak mengambil alih geseran
+        user-select: none;
+    }
+
+    &--open &__handle {
+        color: $accent;
+    }
+
+    &__panel {
+        box-sizing: border-box;
+        width: var(--panel-w);
+        padding: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        visibility: hidden;
+    }
+
+    &--open &__panel {
+        visibility: visible;
+    }
+
+    &__item {
+        position: relative;
+        padding: 0.6rem;
+        font: inherit;
+        font-size: 0.875rem;
+        color: rgba($text, 0.5);
+        background: none;
+        border: 1px solid $border;
+        border-radius: 0.5rem;
+        cursor: not-allowed;
+    }
+
+    &__tip {
+        position: absolute;
+        top: 50%;
+        right: calc(100% + 1rem);
+        transform: translateY(-50%);
+        padding: 0.25rem 0.5rem;
+        color: $text;
+        background: $border;
+        border-radius: 0.25rem;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &__item:hover &__tip,
+    &__item:focus &__tip {
+        opacity: 1;
+    }
+
+    &__sign {
+        margin: 0;
+        font-size: 0.7rem;
+        text-align: center;
+        opacity: 0.6;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.3s ease;
+        &__panel {
+            transition: visibility 0.3s;
+        }
+    }
+
+    &--left {
+        left: 0;
+        right: auto;
+        flex-direction: row-reverse;
+        transform: translate(calc(-1 * var(--panel-w)), -50%);
+
+        &.drawer--open {
+            transform: translate(0, -50%);
+        }
+        .drawer__handle {
+            transform: scaleX(-1);
+        }
+        .drawer__panel {
+            border-left: 0;
+            border-right: 1px solid $border;
+        }
+        .drawer__tip {
+            right: auto;
+            left: calc(100% + 1rem);
+        }
+    }
+
+    &--moving {
+        transition: none !important;
+    }
+    &--moving .drawer__handle {
+        color: $accent;
+        border-color: $accent;
+    }
+}
