@@ -1,8 +1,10 @@
 import SocialLinks from "../SocialLinks";
+import MiniProfile from "../MiniProfile";
 
 const ProfileSection = () => {
     return (
         <>
+            <MiniProfile className="profile-card" />
             <p className="profile_description">
                 Hi, I'm Yudha Restu Alditya, a Software Engineer with a focus on
                 the web and data ecosystem. Over the past three years, I've
@@ -19,7 +21,7 @@ const ProfileSection = () => {
                 the surface and translating that knowledge into clean,
                 performant, and scalable code that makes real impact.
             </p>
-            <SocialLinks className="profile-socials"/>
+            <SocialLinks className="profile-socials" />
         </>
     );
 };

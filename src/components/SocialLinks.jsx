@@ -25,9 +25,10 @@ const SocialLinks = ({ className }) => (
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                title={s.label}
+                // title={s.label}
             >
-                <s.Icon />
+                <s.Icon />{" "}
+                <span className="sidebar__social-label">{s.label}</span>
             </a>
         ))}
     </div>
