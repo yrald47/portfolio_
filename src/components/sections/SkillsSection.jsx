@@ -1,10 +1,30 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useLayoutEffect } from "react";
 import { useDismiss } from "../../hooks/useDismiss";
 
 const SkillsSection = ({ skills = [] }) => {
     const [openName, setOpenName] = useState(null);
     const listRef = useRef(null);
     useDismiss(openName !== null, listRef, () => setOpenName(null));
+
+    useLayoutEffect(() => {
+        const place = () => {
+            const list = listRef.current.getBoundingClientRect();
+            listRef.current.querySelectorAll(".skill-card").forEach((card) => {
+                const tip = card.querySelector(".skill-card__tip");
+                const box = card.getBoundingClientRect();
+                const half = tip.offsetWidth / 2;
+                const center = box.left + box.width / 2;
+                const clamped = Math.min(
+                    Math.max(center, list.left + half),
+                    list.right - half,
+                );
+                tip.style.setProperty("--shift", `${clamped - center}px`);
+            });
+        };
+        place();
+        window.addEventListener("resize", place);
+        return () => window.removeEventListener("resize", place);
+    }, [skills]);
 
     return (
         <ul ref={listRef} className="skill-list">
