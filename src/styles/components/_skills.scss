@@ -1,139 +1,54 @@
-.rating-container {
-    max-width: 860px;
-    margin: auto;
-}
+@use "../abstracts/variables" as *;
 
-/* HEADER - DEFAULT MOBILE (bintang) */
-.rating-header {
+.skill-list {
     display: grid;
-    grid-template-columns: 60px repeat(5, 1fr);
-    text-align: center;
-    font-weight: 600;
-    margin-bottom: 14px;
-    font-size: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
-.rating-header__cell {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.rating-header__star {
-    display: block;  // Default: tampil bintang
-}
-
-.rating-header__text {
-    display: none;  // Default: sembunyikan text
-}
-
-/* TABLET KE ATAS - tampil text, sembunyikan bintang */
-@media (min-width: 768px) {
-    .rating-header {
-        grid-template-columns: 100px repeat(5, 1fr);
-        font-size: 14px;
-    }
-
-    .rating-header__star {
-        display: none;
-    }
-
-    .rating-header__text {
-        display: block;
-    }
-}
-
-/* DESKTOP KE ATAS */
-@media (min-width: 1024px) {
-    .rating-header {
-        grid-template-columns: 120px repeat(5, 1fr);
-        font-size: 16px;
-    }
-}
-
-/* ROW */
-.rating-row {
-    display: grid;
-    grid-template-columns: 60px 1fr;  // Default mobile
-    align-items: center;
-    margin-bottom: 14px;
-    gap: 1rem;
-}
-
-.skill-name {
-    font-size: 12px;  // Default mobile
-}
-
-@media (min-width: 768px) {
-    .rating-row {
-        grid-template-columns: 100px 1fr;
-    }
-
-    .user-name {
-        font-size: 14px;
-    }
-}
-
-@media (min-width: 1024px) {
-    .rating-row {
-        grid-template-columns: 120px 1fr;
-    }
-}
-
-/* BAR */
-.rating-bar {
+.skill-card {
     position: relative;
-    height: 18px;
-    border-radius: 999px;
-    overflow: hidden;
 
-    background: linear-gradient(
-        to right,
-        #2ecc71 0%,
-        #00e676 25%,
-        #00f2c3 50%,
-        #00bcd4 75%,
-        #2979ff 100%
-    );
-}
-
-/* Layer abu-abu penutup */
-.rating-bar::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    height: 100%;
-    width: calc(100% - var(--value));
-    background: #d6d6d6;
-    animation: reveal 1.2s ease-out forwards;
-}
-
-/* Garis ujung progress */
-.rating-bar::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
-
-    background: repeating-linear-gradient(
-        to right,
-        transparent,
-        transparent calc(20% - 1px),
-        rgba(0, 0, 0, 0.35) calc(20% - 1px),
-        rgba(0, 0, 0, 0.35) 20%
-    );
-}
-
-/* Animasi */
-@keyframes reveal {
-    from {
+    &__button {
         width: 100%;
+        height: 100%;
+        min-height: 3rem;
+        padding: 0.5rem;
+        font: inherit;
+        font-size: 0.875rem;
+        color: $text;
+        background: transparent;
+        border: 1px solid $border;
+        border-radius: 0.5rem;
+        cursor: pointer;
     }
-    to {
-        width: calc(100% - var(--value));
+
+    &__button:focus-visible,
+    &--open &__button { color: $accent; border-color: $accent; }
+
+    &__tip {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 5;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+        background: $bg;
+        border: 1px solid $accent;
+        border-radius: 0.5rem;
+        visibility: hidden;
+
+        ul { margin: 0.25rem 0 0; padding-left: 1rem; }
+        ul li { font-size: 0.75rem; line-height: 1.4; }
+    }
+
+    &--open &__tip { visibility: visible; }
+
+    @media (hover: hover) {
+        &:hover &__tip { visibility: visible; }
     }
 }
-
-
