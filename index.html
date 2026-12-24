@@ -1,19 +1,89 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/jumbotron" />
-    <meta name="description" content="Portfolio of Yudha Restu Alditya, a software developer working on web and data projects." />
-    <title>Yudha Restu Alditya</title>
-  </head>
-  <body>
-    <div class="cursor-glow"></div>
-    <!-- <div class="debug-line"></div> -->
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+    <head>
+        <style>
+            #splash {
+                position: fixed;
+                inset: 0;
+                z-index: 100;
+                display: grid;
+                place-items: center;
+                background: #0f0f0f;
+                transition:
+                    opacity 0.3s,
+                    visibility 0.3s;
+            }
+            #splash svg {
+                width: min(40vw, 10rem);
+                height: auto;
+            }
+            #splash.splash--done {
+                opacity: 0;
+                visibility: hidden;
+            }
+            #splash.splash--short .ink,
+            #splash.splash--short .end {
+                animation: none;
+                stroke-dashoffset: 0;
+                opacity: 1;
+            }
+        </style>
+        <meta charset="UTF-8" />
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        />
+        <link
+            rel="stylesheet"
+            href="https://fonts.cdnfonts.com/css/jumbotron"
+        />
+        <meta
+            name="description"
+            content="Portfolio of Yudha Restu Alditya, a software developer working on web and data projects."
+        />
+        <title>Yudha Restu Alditya</title>
+    </head>
+    <body>
+        <div class="cursor-glow"></div>
+        <!-- <div class="debug-line"></div> -->
+        <div id="splash" aria-hidden="true">
+            <!-- tempel seluruh isi splash-logo.svg -->
+        </div>
+        <script>
+            (() => {
+                const el = document.getElementById("splash");
+                let seen = false;
+                try {
+                    seen = sessionStorage.getItem("splash") === "1";
+                    sessionStorage.setItem("splash", "1");
+                } catch {
+                    /* storage diblokir: selalu animasi penuh */
+                }
+                const reduced = matchMedia(
+                    "(prefers-reduced-motion: reduce)",
+                ).matches;
+                if (seen || reduced) el.classList.add("splash--short");
+
+                const done = () => el.classList.add("splash--done");
+                const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+                const loaded = new Promise((r) =>
+                    addEventListener("load", r, { once: true }),
+                );
+
+                Promise.all([
+                    wait(reduced ? 300 : seen ? 400 : 1700), // minimal: animasi sempat selesai
+                    Promise.race([
+                        loaded.then(() => document.fonts.ready),
+                        wait(2500),
+                    ]), // maksimal
+                ]).then(done);
+                el.addEventListener("pointerdown", done);
+            })();
+        </script>
+        <div id="root"></div>
+        <script type="module" src="/src/main.jsx"></script>
+    </body>
 </html>
