@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import TechStack from "../TechStack";
 import project1Img from "@assets/images/projects/project_1.webp";
 import project2Img from "@assets/images/projects/project_2.webp";
@@ -5,6 +6,22 @@ import project3Img from "@assets/images/projects/project_3.webp";
 import project4Img from "@assets/images/projects/project_4.webp";
 
 const ProjectsSection = () => {
+    const listRef = useRef(null);
+
+    useEffect(() => {
+        if (!window.matchMedia("(hover: none)").matches) return;
+        const observer = new IntersectionObserver(
+            (entries) =>
+                entries.forEach((e) =>
+                    e.target.classList.toggle("is-centered", e.isIntersecting),
+                ),
+            { rootMargin: "-40% 0px -40% 0px" },
+        );
+        listRef.current
+            .querySelectorAll(".project-card__image")
+            .forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
+    }, []);
     const projects = [
         {
             id: 1,
@@ -83,11 +100,18 @@ const ProjectsSection = () => {
     ];
 
     return (
-        <ul className="project-list">
+        <ul ref={listRef} className="project-list">
             {projects.map((project) => (
                 <li key={project.id} className="project-card">
                     <div className="project-card__image">
-                        <img src={project.img} alt={project.title} />
+                        <img
+                            src={project.img}
+                            alt={project.title}
+                            width="1040"
+                            height="520"
+                            loading="lazy"
+                            decoding="async"
+                        />
                     </div>
                     <div className="project-card__content">
                         <h3 className="project-card__title">{project.title}</h3>

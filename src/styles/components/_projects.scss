@@ -10,6 +10,12 @@
 //     transform: scale(1.1, 1.1);
 // }
 
+@media (hover: hover) {
+    .project-list:hover > .project-card:not(:hover) {
+        opacity: 0.5;
+        transition: opacity 0.3s ease;
+    }
+}   
 .project-list:hover > .project-card:not(:hover) {
     // filter: blur(10px);
     // transform: scale(0.9, 0.9);
@@ -40,10 +46,17 @@
             display: block;
             transition: transform 0.3s ease-in-out;
 
-            &:hover {
-                transform: scale(1.3);
+            // &:hover {
+            //     transform: scale(1.3);
+            // }
+            @media (hover: hover) {
+                &:hover {
+                    transform: scale(1.3);
+                }
             }
         }
+
+        &.is-centered img {transform: scale(1.15);}
     }
 
     &__content {
@@ -134,4 +147,8 @@
         font-size: 0.8rem;
         text-shadow: $neon;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card__image img { transform: none !important; }
 }
