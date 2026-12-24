@@ -1,11 +1,18 @@
-import { useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import TechStack from "../TechStack";
 import project1Img from "@assets/images/projects/project_1.webp";
 import project2Img from "@assets/images/projects/project_2.webp";
 import project3Img from "@assets/images/projects/project_3.webp";
 import project4Img from "@assets/images/projects/project_4.webp";
+import ProjectDescription from "../ProjectDescription";
 
 const ProjectsSection = () => {
+    const [selected, setSelected] = useState(null);
+    const dialogRef = useRef(null);
+
+    useEffect(() => {
+        if (selected) dialogRef.current.showModal();
+    }, [selected]);
     const listRef = useRef(null);
 
     useEffect(() => {
@@ -115,7 +122,11 @@ const ProjectsSection = () => {
                     </div>
                     <div className="project-card__content">
                         <h3 className="project-card__title">{project.title}</h3>
-                        <p className="project-card__desc">{project.desc}</p>
+                        {/* <p className="project-card__desc">{project.desc}</p> */}
+                        <ProjectDescription
+                            text={project.desc}
+                            onMore={() => setSelected(project)}
+                        />
                         <ul className="project-card__links">
                             {project.links.map(({ label, href }) => (
                                 <li key={label}>
@@ -130,6 +141,29 @@ const ProjectsSection = () => {
                                 </li>
                             ))}
                         </ul>
+                        <>
+                            <dialog
+                                ref={dialogRef}
+                                className="project-dialog"
+                                aria-labelledby="project-dialog-title"
+                                onClose={() => setSelected(null)}
+                                onClick={(e) =>
+                                    e.target === dialogRef.current &&
+                                    dialogRef.current.close()
+                                }
+                            >
+                                <form
+                                    method="dialog"
+                                    className="project-dialog__body"
+                                >
+                                    <h3 id="project-dialog-title">
+                                        {selected?.title}
+                                    </h3>
+                                    <p>{selected?.desc}</p>
+                                    <button>Close</button>
+                                </form>
+                            </dialog>
+                        </>
                         <TechStack items={project.tech} />
                     </div>
                 </li>

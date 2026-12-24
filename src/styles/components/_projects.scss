@@ -15,7 +15,7 @@
         opacity: 0.5;
         transition: opacity 0.3s ease;
     }
-}   
+}
 .project-list:hover > .project-card:not(:hover) {
     // filter: blur(10px);
     // transform: scale(0.9, 0.9);
@@ -31,6 +31,17 @@
     border-radius: 6px;
     margin-bottom: 1rem;
     align-items: flex-start;
+
+    &__more {
+        align-self: flex-start;
+        padding: 0.5rem 0;
+        font: inherit;
+        font-size: 0.8rem;
+        color: $accent;
+        background: none;
+        border: 0;
+        cursor: pointer;
+    }
 
     &__image {
         flex-shrink: 0;
@@ -56,7 +67,9 @@
             }
         }
 
-        &.is-centered img {transform: scale(1.15);}
+        &.is-centered img {
+            transform: scale(1.15);
+        }
     }
 
     &__content {
@@ -77,6 +90,11 @@
         opacity: 0.85;
         margin-bottom: 0.5rem;
         margin-top: 0;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
     }
 
     &__links {
@@ -150,5 +168,37 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .project-card__image img { transform: none !important; }
+    .project-card__image img {
+        transform: none !important;
+    }
+}
+
+.project-dialog {
+    margin: auto;
+    padding: 0; // supaya klik di latar bisa dibedakan dari klik di isi
+    width: min(32rem, calc(100% - 2rem));
+    color: $text;
+    background: $bg;
+    border: 1px solid $border;
+    border-radius: 0.5rem;
+
+    &::backdrop {
+        background: rgba(0, 0, 0, 0.7);
+    }
+    &__body {
+        padding: 1.25rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &[open] {
+            animation: dialog-in 0.2s ease;
+        }
+    }
+}
+
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
 }
