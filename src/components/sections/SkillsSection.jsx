@@ -1,28 +1,62 @@
-const SkillsSection = ({ headers = ['Beginner', 'Junior', 'Intermediate', 'Advance', 'Expert'], skills = [] }) => {
-    return (
-        <div className="rating-container">
-            {/* Rating Header */}
-            <div className="rating-header">
-                <div></div>
-                {headers.map((header, idx) => (
-                    <div key={idx} className="rating-header__cell">
-                        <span className="rating-header__star">⭐</span>
-                        <span className="rating-header__text">{header}</span>
-                    </div>
-                ))}
-            </div>
+import { useState, useRef, useLayoutEffect } from "react";
+import { useDismiss } from "../../hooks/useDismiss";
 
-            {/* Skill Rows */}
-            {skills.map((skill) => (
-                <div key={skill.name} className="rating-row">
-                    <div className="skill-name">{skill.name}</div>
-                    <div
-                        className="rating-bar"
-                        style={{ "--value": `${skill.level}%` }}
-                    ></div>
-                </div>
-            ))}
-        </div>
+const SkillsSection = ({ skills = [] }) => {
+    const [openName, setOpenName] = useState(null);
+    const listRef = useRef(null);
+    useDismiss(openName !== null, listRef, () => setOpenName(null));
+
+    useLayoutEffect(() => {
+        const place = () => {
+            const list = listRef.current.getBoundingClientRect();
+            listRef.current.querySelectorAll(".skill-card").forEach((card) => {
+                const tip = card.querySelector(".skill-card__tip");
+                const box = card.getBoundingClientRect();
+                const half = tip.offsetWidth / 2;
+                const center = box.left + box.width / 2;
+                const clamped = Math.min(
+                    Math.max(center, list.left + half),
+                    list.right - half,
+                );
+                tip.style.setProperty("--shift", `${clamped - center}px`);
+            });
+        };
+        place();
+        window.addEventListener("resize", place);
+        return () => window.removeEventListener("resize", place);
+    }, [skills]);
+
+    return (
+        <ul ref={listRef} className="skill-list">
+            {skills.map(({ name, usedIn }) => {
+                const open = openName === name;
+                const tipId = `skill-${name.replace(/\W+/g, "-")}`;
+                return (
+                    <li
+                        key={name}
+                        className={`skill-card ${open ? "skill-card--open" : ""}`}
+                    >
+                        <button
+                            type="button"
+                            className="skill-card__button"
+                            aria-expanded={open}
+                            aria-describedby={tipId}
+                            onClick={() => setOpenName(open ? null : name)}
+                        >
+                            {name}
+                        </button>
+                        <div id={tipId} className="skill-card__tip">
+                            <span>Used in</span>
+                            <ul>
+                                {usedIn.map((item) => (
+                                    <li key={item}>{item}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </li>
+                );
+            })}
+        </ul>
     );
 };
 
