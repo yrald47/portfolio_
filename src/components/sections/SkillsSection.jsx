@@ -27,36 +27,45 @@ const SkillsSection = ({ skills = [] }) => {
     }, [skills]);
 
     return (
-        <ul ref={listRef} className="skill-list">
-            {skills.map(({ name, usedIn }) => {
-                const open = openName === name;
-                const tipId = `skill-${name.replace(/\W+/g, "-")}`;
-                return (
-                    <li
-                        key={name}
-                        className={`skill-card ${open ? "skill-card--open" : ""}`}
-                    >
-                        <button
-                            type="button"
-                            className="skill-card__button"
-                            aria-expanded={open}
-                            aria-describedby={tipId}
-                            onClick={() => setOpenName(open ? null : name)}
-                        >
-                            {name}
-                        </button>
-                        <div id={tipId} className="skill-card__tip">
-                            <span>Used in</span>
-                            <ul>
-                                {usedIn.map((item) => (
-                                    <li key={item}>{item}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    </li>
-                );
-            })}
-        </ul>
+        <div ref={listRef} className="skill-group">
+            {skills.map(({ group, items }) => (
+                <div key={group}>
+                    <h3 className="skill-group__title">{group}</h3>
+                    <ul className="skill-list">
+                        {items.map(({ name, usedIn }) => {
+                            const open = openName === name;
+                            const tipId = `skill-${name.replace(/\W+/g, "-")}`;
+                            return (
+                                <li
+                                    key={name}
+                                    className={`skill-card ${open ? "skill-card--open" : ""}`}
+                                >
+                                    <button
+                                        type="button"
+                                        className="skill-card__button"
+                                        aria-expanded={open}
+                                        aria-describedby={tipId}
+                                        onClick={() =>
+                                            setOpenName(open ? null : name)
+                                        }
+                                    >
+                                        {name}
+                                    </button>
+                                    <div id={tipId} className="skill-card__tip">
+                                        <span>Used in</span>
+                                        <ul>
+                                            {usedIn.map((item) => (
+                                                <li key={item}>{item}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </div>
+            ))}
+        </div>
     );
 };
 

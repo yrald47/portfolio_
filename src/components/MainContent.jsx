@@ -19,25 +19,32 @@ const MainContent = () => {
             Component: SkillsSection,
             componentProps: {
                 skills: [
-                    { name: "JavaScript", usedIn: ["undefined"] },
-                    { name: "React", usedIn: ["Portfolio website"] },
                     {
-                        name: "Node.js",
-                        usedIn: ["Sentiment analysis automation"],
-                    },
-                    { name: "SCSS", usedIn: ["undefined"] },
-                    { name: "Git", usedIn: ["undefined"] },
-                    { name: "REST API", usedIn: ["undefined"] },
-                    {
-                        name: "Bash",
-                        usedIn: [
-                            "Storage reporting on TigerGraph",
-                            "Log housekeeping",
+                        group: "Frontend",
+                        items: [
+                            {
+                                name: "React",
+                                usedIn: [
+                                    "Who Can Make 24",
+                                    "Portfolio website",
+                                ],
+                            },
+                            {
+                                name: "Next.js",
+                                usedIn: ["Sentiment analysis dashboard"],
+                            },
                         ],
                     },
                     {
-                        name: "Python",
-                        usedIn: ["Sentiment analysis automation"],
+                        group: "Data",
+                        items: [
+                            {
+                                name: "TigerGraph",
+                                usedIn: [
+                                    "High-volume ingestion and deduplication",
+                                ],
+                            },
+                        ],
                     },
                 ],
             },
