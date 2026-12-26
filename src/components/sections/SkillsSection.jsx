@@ -11,6 +11,7 @@ const SkillsSection = ({ skills = [] }) => {
             const list = listRef.current.getBoundingClientRect();
             listRef.current.querySelectorAll(".skill-card").forEach((card) => {
                 const tip = card.querySelector(".skill-card__tip");
+                if (!tip) return;
                 const box = card.getBoundingClientRect();
                 const half = tip.offsetWidth / 2;
                 const center = box.left + box.width / 2;
@@ -43,22 +44,33 @@ const SkillsSection = ({ skills = [] }) => {
                                     <button
                                         type="button"
                                         className="skill-card__button"
-                                        aria-expanded={open}
-                                        aria-describedby={tipId}
+                                        aria-expanded={
+                                            usedIn.length > 0 ? open : undefined
+                                        }
+                                        aria-describedby={
+                                            usedIn.length > 0
+                                                ? tipId
+                                                : undefined
+                                        }
                                         onClick={() =>
                                             setOpenName(open ? null : name)
                                         }
                                     >
                                         {name}
                                     </button>
-                                    <div id={tipId} className="skill-card__tip">
-                                        <span>Used in</span>
-                                        <ul>
-                                            {usedIn.map((item) => (
-                                                <li key={item}>{item}</li>
-                                            ))}
-                                        </ul>
-                                    </div>
+                                    {usedIn.length > 0 && (
+                                        <div
+                                            id={tipId}
+                                            className="skill-card__tip"
+                                        >
+                                            <span>Used in</span>
+                                            <ul>
+                                                {usedIn.map((item) => (
+                                                    <li key={item}>{item}</li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
                                 </li>
                             );
                         })}
