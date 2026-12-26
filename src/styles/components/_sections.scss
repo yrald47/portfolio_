@@ -32,7 +32,11 @@
 
 .profile-card {
     float: left;
-    width: clamp(5.5rem, 28vw, 7rem);
+    // width: clamp(5.5rem, 28vw, 7rem);
+    width: clamp(7rem, 34vw, 9rem);
+
+    .profile-lanyard { height: 13rem; }
+    
     margin: 0 0.75rem 0.5rem 0;
     text-align: center;
 
