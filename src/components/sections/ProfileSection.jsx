@@ -6,20 +6,15 @@ const ProfileSection = () => {
         <>
             <MiniProfile className="profile-card" />
             <p className="profile_description">
-                Hi, I'm Yudha Restu Alditya, a Software Engineer with a focus on
-                the web and data ecosystem. Over the past three years, I've
-                built data-driven dashboards, backend scripts, and
-                production-ready features for enterprise clients — combining
-                React/Next.js frontends, Python/Bash automation, and SQL/graph
-                database workflows.
+                Hi, I'm Yudha Restu Alditya, a software engineer working across
+                web and data. Since 2023, I've been a Data Science Engineer at
+                Infracom Technology in Jakarta, working on data pipelines, graph
+                database queries, and Next.js dashboards.
             </p>
             <p className="profile_description">
-                I'm currently deepening my journey in the JavaScript ecosystem —
-                exploring TypeScript, Node.js, and modern frontend architecture
-                — to deliver end-to-end product features that are both reliable
-                and maintainable. I enjoy understanding how systems work beneath
-                the surface and translating that knowledge into clean,
-                performant, and scalable code that makes real impact.
+                Outside work, I build full-stack projects, such as a real-time
+                multiplayer math card game. I like understanding how things work
+                underneath and writing code that's easy to maintain.
             </p>
             <SocialLinks className="profile-socials" />
         </>
