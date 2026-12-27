@@ -11,17 +11,20 @@ const SkillGrid = ({ items, limit = items.length, onMore }) => {
 
     useLayoutEffect(() => {
         const place = () => {
-            const list = listRef.current.getBoundingClientRect();
+            // const list = listRef.current.getBoundingClientRect();
+            const width = listRef.current.offsetWidth;
             listRef.current.querySelectorAll(".skill-card").forEach((card) => {
                 const tip = card.querySelector(".skill-card__tip");
                 if (!tip) return;
-                const box = card.getBoundingClientRect();
+                // const box = card.getBoundingClientRect();
                 const half = tip.offsetWidth / 2;
-                const center = box.left + box.width / 2;
-                const clamped = Math.min(
-                    Math.max(center, list.left + half),
-                    list.right - half,
-                );
+                // const center = box.left + box.width / 2;
+                // const clamped = Math.min(
+                //     Math.max(center, list.left + half),
+                //     list.right - half,
+                // );
+                const center = card.offsetLeft + card.offsetWidth / 2;
+                const clamped = Math.min(Math.max(center, half), width - half);
                 tip.style.setProperty("--shift", `${clamped - center}px`);
             });
         };

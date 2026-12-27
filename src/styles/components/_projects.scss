@@ -203,14 +203,38 @@
 
     @media (prefers-reduced-motion: no-preference) {
         &[open] {
-            animation: dialog-in 0.2s ease;
+            // animation: dialog-in 0.2s ease;
+            transform-origin: top;
+            animation: dialog-unfold 0.35s ease-out;
+        }
+
+        &--closing[open] {
+            animation: dialog-fold 0.25s ease-in forwards;
         }
     }
 }
 
-@keyframes dialog-in {
+// @keyframes dialog-in {
+//     from {
+//         opacity: 0;
+//         transform: translateY(8px);
+//     }
+// }
+
+@keyframes dialog-unfold {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: perspective(900px) rotateX(-70deg);
+    }
+    60% {
+        opacity: 1;
+        transform: perspective(900px) rotateX(10deg);
+    }
+}
+
+@keyframes dialog-fold {
+    to {
+        opacity: 0;
+        transform: perspective(900px) rotateX(-70deg);
     }
 }
