@@ -872,6 +872,7 @@ const Lanyard = ({
     breeze = 0.5,
     interactive = true,
     intro = true,
+    nudge = false,
     className = "",
     style,
 }) => {
@@ -900,6 +901,7 @@ const Lanyard = ({
         breeze,
         interactive,
         intro,
+        nudge,
     };
 
     useEffect(() => {
@@ -1567,10 +1569,29 @@ const Lanyard = ({
 
         const resizeObserver = new ResizeObserver(resize);
         resizeObserver.observe(container);
-        const intersectionObserver = new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
-            if (visible) start();
-        });
+        let armed = false;
+        // const intersectionObserver = new IntersectionObserver(([entry]) => {
+        //     visible = entry.isIntersecting;
+        //     if (visible) start();
+        // });
+        const intersectionObserver = new IntersectionObserver(
+            ([entry]) => {
+                visible = entry.isIntersecting;
+                if (!visible) {
+                    armed = true; // baru siap goyang lagi setelah benar-benar keluar layar
+                    return;
+                }
+                if (armed && entry.intersectionRatio >= 0.6) {
+                    armed = false;
+                    if (settingsRef.current.nudge && !reducedMotion) {
+                        sim.body.velocity.x += 2.5;
+                        sim.body.angular.y += 3;
+                    }
+                }
+                start();
+            },
+            { threshold: [0, 0.6] },
+        );
         intersectionObserver.observe(container);
         const onVisibility = () => {
             if (!document.hidden) start();

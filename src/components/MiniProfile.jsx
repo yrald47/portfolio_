@@ -28,6 +28,7 @@ const MiniProfile = ({ className = "sidebar__profile" }) => {
                             strapLength={isDesktop ? 0.1 : 0.5}
                             strapColor="#135466"
                             breeze={0}
+                            nudge={!isDesktop}
                         />
                     </Suspense>
                 </div>
