@@ -1,4 +1,4 @@
-@use '../abstracts/variables' as *;
+@use "../abstracts/variables" as *;
 
 .timeline {
     list-style: none;
@@ -48,5 +48,18 @@
     &__desc {
         font-size: 0.85rem;
         opacity: 0.85;
+    }
+}
+
+.timeline-item__group {
+    margin: 1rem 0 0.5rem;
+    color: $accent;
+}
+
+.timeline-item__points {
+    padding-left: 1.25rem;
+
+    li + li {
+        margin-top: 0.35rem;
     }
 }
