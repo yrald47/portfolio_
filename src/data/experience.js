@@ -2,7 +2,8 @@ export const EXPERIENCES = [
     {
         period: "Feb 2023 – Present",
         role: "Data Science Engineer · Infracom Technology",
-        summary: "IT solutions company; delivered work across several client projects.",
+        summary:
+            "IT solutions company; delivered work across several client projects.",
         groups: [
             {
                 title: "Data engineering",

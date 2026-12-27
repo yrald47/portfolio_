@@ -8,15 +8,28 @@ const Modal = ({ title, onClose, children }) => {
         ref.current.showModal();
     }, []);
 
+    const requestClose = () => {
+        const dialog = ref.current;
+        dialog.classList.add("modal--closing");
+        Promise.allSettled(
+            dialog.getAnimations().map((animation) => animation.finished),
+        ).then(() => dialog.close());
+    };
+
     return (
         <dialog
             ref={ref}
             className="modal"
             aria-labelledby={titleId}
             onClose={onClose}
-            onClick={(e) => e.target === ref.current && ref.current.close()}
+            // onClick={(e) => e.target === ref.current && ref.current.close()}
+            onCancel={(e) => {
+                e.preventDefault();
+                requestClose();
+            }}
+            onClick={(e) => e.target === ref.current && requestClose()}
         >
-            <form method="dialog" className="modal__body">
+            <form className="modal__body" onSubmit={(e) => {e.preventDefault(); requestClose();}}>
                 <h3 id={titleId}>{title}</h3>
                 {children}
                 <button>Close</button>
