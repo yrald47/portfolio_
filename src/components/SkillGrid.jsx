@@ -1,8 +1,10 @@
 import { useState, useRef, useLayoutEffect, useId } from "react";
 import { useDismiss } from "../hooks/useDismiss";
 
-const SkillGrid = ({ items }) => {
+const SkillGrid = ({ items, limit = items.length, onMore }) => {
     const [openName, setOpenName] = useState(null);
+    const hidden = items.length - limit;
+    // const hidden = items / length - limit;
     const listRef = useRef(null);
     const idPrefix = useId();
     useDismiss(openName !== null, listRef, () => setOpenName(null));
@@ -30,21 +32,24 @@ const SkillGrid = ({ items }) => {
 
     return (
         <ul ref={listRef} className="skill-list">
-            {items.map(({ name, usedIn }) => {
+            {/* {items.map(({ name, usedIn }) => { */}
+            {items.slice(0, limit).map(({ name, usedIn }) => {
                 const open = openName === name;
                 const hasTip = usedIn.length > 0;
                 const tipId = `${idPrefix}-${name.replace(/\W+/g, "-")}`;
                 return (
                     <li
                         key={name}
-                        className={`skill-card ${open ? "skill-card--open" : ""}`}
+                        className={`skill-card ${hasTip ? "skill-card--has-tip" : ""} ${open ? "skill-card--open" : ""}`}
                     >
                         <button
                             type="button"
                             className="skill-card__button"
                             aria-expanded={hasTip ? open : undefined}
                             aria-describedby={hasTip ? tipId : undefined}
-                            onClick={() => setOpenName(open ? null : name)}
+                            onClick={() =>
+                                hasTip && setOpenName(open ? null : name)
+                            }
                         >
                             {name}
                         </button>
@@ -61,6 +66,21 @@ const SkillGrid = ({ items }) => {
                     </li>
                 );
             })}
+            {hidden > 0 && (
+                <li className="skill-card skill-card--more">
+                    <button
+                        type="button"
+                        className="skill-card__button"
+                        aria-haspopup="dialog"
+                        onClick={() => {
+                            setOpenName(null);
+                            onMore();
+                        }}
+                    >
+                        {hidden} more
+                    </button>
+                </li>
+            )}
         </ul>
     );
 };

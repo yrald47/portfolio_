@@ -9,23 +9,22 @@ const SkillsSection = ({ skills = [] }) => {
     const [selected, setSelected] = useState(null);
 
     return (
-        <div className="skill-group">
+        <div className="skill-groups">
+            <p className="skill-groups__hint">
+                Marked skills show where I used them.
+            </p>
             {skills.map(({ group, items }) => {
-                const hidden = items.length - VISIBLE_SKILLS;
+                // const hidden = items.length - VISIBLE_SKILLS;
                 return (
-                    <div key={group}>
-                        <h3 className="skill-group__title">{group}</h3>
-                        <SkillGrid items={items.slice(0, VISIBLE_SKILLS)} />
-                        {hidden > 0 && (
-                            <button
-                                type="button"
-                                className="skill-group__more"
-                                aria-haspopup="dialog"
-                                onClick={() => setSelected({ group, items })}
-                            >
-                                +{hidden} more
-                            </button>
-                        )}
+                    <div key={group} className="skill-groups__group">
+                        <h3 className="skill-groups__title">{group}</h3>
+                        {/* <SkillGrid items={items.slice(0, VISIBLE_SKILLS)} />
+                         */}
+                        <SkillGrid
+                            items={items}
+                            limit={VISIBLE_SKILLS}
+                            onMore={() => setSelected({ group, items })}
+                        />
                     </div>
                 );
             })}
