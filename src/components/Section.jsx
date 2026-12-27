@@ -1,8 +1,10 @@
 import React from 'react';
 import {useEffect} from 'react';
+import { useInView } from '../hooks/useInView';
 
 const Section = ({ id, title, Component, componentProps, infoTooltip }) => {
     const [showInfo, setShowInfo] = React.useState(false);
+    const [ref, inView] = useInView();
     
     useEffect(() => {
         if (showInfo) {
@@ -17,20 +19,24 @@ const Section = ({ id, title, Component, componentProps, infoTooltip }) => {
     }, [showInfo]);
 
     return (
-        <section id={id} className="section">
+        <section
+            ref={ref}
+            id={id}
+            className={`section ${inView ? "section--in" : ""}`}
+        >
             <div className="section__title-row">
-                <h2 className="section__title">{title}
+                <h2 className="section__title">
+                    {title}
 
-                {infoTooltip && (
-                    <button
-                        className="info-icon"
-                        onClick={() => setShowInfo((p) => !p)}
-                    >
-                        ℹ️
-                    </button>
-                )}
+                    {infoTooltip && (
+                        <button
+                            className="info-icon"
+                            onClick={() => setShowInfo((p) => !p)}
+                        >
+                            ℹ️
+                        </button>
+                    )}
                 </h2>
-
             </div>
 
             {showInfo && infoTooltip && (
