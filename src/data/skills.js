@@ -1,4 +1,4 @@
-export const VISIBLE_SKILLS = 7;
+export const VISIBLE_SKILLS = 6;
 const WCM = "Who Can Make 24";
 const PORTFOLIO = "Portfolio website";
 const NERU = "Neru Coffee website";
