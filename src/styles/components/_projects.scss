@@ -173,7 +173,7 @@
     }
 }
 
-.project-dialog {
+.modal {
     margin: auto;
     padding: 0; // supaya klik di latar bisa dibedakan dari klik di isi
     width: min(32rem, calc(100% - 2rem));
@@ -182,8 +182,20 @@
     border: 1px solid $border;
     border-radius: 0.5rem;
 
+    button {
+        margin-top: 1rem;
+        padding: 0.5rem 1rem;
+        font: inherit;
+        color: $accent;
+        background: none;
+        border: 1px solid $border;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
     &::backdrop {
-        background: rgba(0, 0, 0, 0.7);
+        background: rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(6px);
     }
     &__body {
         padding: 1.25rem;

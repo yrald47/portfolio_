@@ -171,3 +171,14 @@
         }
     }
 }
+
+.skill-group__more {
+    margin-top: 0.5rem;
+    padding: 0.5rem 0;
+    font: inherit;
+    font-size: 0.8rem;
+    color: $accent;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}

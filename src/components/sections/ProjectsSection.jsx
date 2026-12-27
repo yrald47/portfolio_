@@ -5,14 +5,15 @@ import project2Img from "@assets/images/projects/project_2.webp";
 import project3Img from "@assets/images/projects/project_3.webp";
 import project4Img from "@assets/images/projects/project_4.webp";
 import ProjectDescription from "../ProjectDescription";
+import Modal from "../Modal";
 
 const ProjectsSection = () => {
     const [selected, setSelected] = useState(null);
-    const dialogRef = useRef(null);
+    // const dialogRef = useRef(null);
 
-    useEffect(() => {
-        if (selected) dialogRef.current.showModal();
-    }, [selected]);
+    // useEffect(() => {
+    //     if (selected) dialogRef.current.showModal();
+    // }, [selected]);
     const listRef = useRef(null);
 
     useEffect(() => {
@@ -140,8 +141,18 @@ const ProjectsSection = () => {
                                     </a>
                                 </li>
                             ))}
+                            {selected && (
+                                <li>
+                                    <Modal
+                                        title={selected.title}
+                                        onClose={() => setSelected(null)}
+                                    >
+                                        <p>{selected.desc}</p>
+                                    </Modal>
+                                </li>
+                            )}{" "}
                         </ul>
-                        <>
+                        {/* <>
                             <dialog
                                 ref={dialogRef}
                                 className="project-dialog"
@@ -163,7 +174,7 @@ const ProjectsSection = () => {
                                     <button>Close</button>
                                 </form>
                             </dialog>
-                        </>
+                        </> */}
                         <TechStack items={project.tech} />
                     </div>
                 </li>

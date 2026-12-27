@@ -3,6 +3,7 @@ import ProfileSection from "./sections/ProfileSection";
 import ProjectsSection from "./sections/ProjectsSection";
 import ExperienceSection from "./sections/ExperienceSection";
 import SkillsSection from "./sections/SkillsSection";
+import { SKILL_GROUPS} from "../data/skills";
 
 const MainContent = () => {
     const sections = [
@@ -18,35 +19,36 @@ const MainContent = () => {
             title: "// Skills",
             Component: SkillsSection,
             componentProps: {
-                skills: [
-                    {
-                        group: "Frontend",
-                        items: [
-                            {
-                                name: "React",
-                                usedIn: [
-                                    "Who Can Make 24",
-                                    "Portfolio website",
-                                ],
-                            },
-                            {
-                                name: "Next.js",
-                                usedIn: ["Sentiment analysis dashboard"],
-                            },
-                        ],
-                    },
-                    {
-                        group: "Data",
-                        items: [
-                            {
-                                name: "TigerGraph",
-                                usedIn: [
-                                    "High-volume ingestion and deduplication",
-                                ],
-                            },
-                        ],
-                    },
-                ],
+                // skills: [
+                //     {
+                //         group: "Frontend",
+                //         items: [
+                //             {
+                //                 name: "React",
+                //                 usedIn: [
+                //                     "Who Can Make 24",
+                //                     "Portfolio website",
+                //                 ],
+                //             },
+                //             {
+                //                 name: "Next.js",
+                //                 usedIn: ["Sentiment analysis dashboard"],
+                //             },
+                //         ],
+                //     },
+                //     {
+                //         group: "Data",
+                //         items: [
+                //             {
+                //                 name: "TigerGraph",
+                //                 usedIn: [
+                //                     "High-volume ingestion and deduplication",
+                //                 ],
+                //             },
+                //         ],
+                //     },
+                // ],
+                skills: SKILL_GROUPS
             },
         },
     ];
