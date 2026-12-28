@@ -13,20 +13,6 @@ const Sidebar = () => {
         { id: 'skills', label: "Skills", href: "#skills", Icon: ThunderIcon },
     ];
 
-    // const socials = [
-    //     {
-    //         id: "linkedin",
-    //         href: "https://www.linkedin.com/in/yudha-restu-alditya-20347b142/",
-    //         label: "LinkedIn",
-    //         Icon: LinkedInIcon,
-    //     },
-    //     {
-    //         id: "github",
-    //         href: "https://github.com/yrald47",
-    //         label: "GitHub",
-    //         Icon: GithubIcon,
-    //     },
-    // ];
     return (
         <aside className="sidebar">
             <MiniProfile />
@@ -61,21 +47,6 @@ const Sidebar = () => {
                 </ul>
             </nav>
 
-            {/* <div className="sidebar__footer" aria-label="Social links">
-                {socials.map((s) => (
-                    <a
-                        key={s.id}
-                        className="sidebar__social"
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={s.label}
-                        title={s.label}
-                    >
-                        <s.Icon />
-                    </a>
-                ))}
-            </div> */}
         </aside>
     );
 }

@@ -88,12 +88,6 @@ const Carousel = ({ listRef, className, label, children }) => {
         };
     }, [listRef]);
 
-    // const move = (direction) => {
-    //     const list = listRef.current;
-    //     const next = (page + direction + pages) % pages;
-    //     list.scrollTo({ left: next * getStep(list) });
-    // };
-
     const onTouchStart = ({ touches: [t] }) => {
         touch.current = { x: t.clientX, y: t.clientY, page };
     };

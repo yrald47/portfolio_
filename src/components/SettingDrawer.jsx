@@ -23,21 +23,6 @@ const SettingsDrawer = () => {
     // const startX = useRef(null);
     const swiped = useRef(false);
 
-    // const onPointerDown = (e) => {
-    //     startX.current = e.clientX;
-    //     swiped.current = false;
-    //     e.currentTarget.setPointerCapture(e.pointerId);
-    // };
-
-    // const onPointerUp = (e) => {
-    //     if (startX.current === null) return;
-    //     const dx = e.clientX - startX.current;
-    //     startX.current = null;
-    //     if (Math.abs(dx) < SWIPE_PX) return; // tap biasa, urusan onClick
-    //     swiped.current = true;
-    //     setOpen(dx < 0);
-    // };
-
     const start = useRef(null);
 
     const onPointerDown = (e) => {
