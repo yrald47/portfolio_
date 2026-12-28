@@ -6,11 +6,18 @@ const ProjectDescription = ({ text, onMore }) => {
 
     useEffect(() => {
         const el = ref.current;
-        const observer = new ResizeObserver(() =>
-            setClipped(el.scrollHeight > el.clientHeight + 1),
-        );
+        // const observer = new ResizeObserver(() =>
+        //     setClipped(el.scrollHeight > el.clientHeight + 1),
+        // );
+        const check = () => setClipped(el.scrollHeight > el.clientHeight + 1);
+        const observer = new ResizeObserver(check);
         observer.observe(el);
-        return () => observer.disconnect();
+        // return () => observer.disconnect();
+        document.fonts.addEventListener("loadingdone", check);
+        return () => {
+            observer.disconnect();
+            document.fonts.removeEventListener("loadingdone", check);
+        }
     }, [text]);
 
     return (
