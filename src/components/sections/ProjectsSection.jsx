@@ -1,21 +1,14 @@
 import { useState, useEffect, useRef } from "react";
 import TechStack from "../TechStack";
-// import project1Img from "@assets/images/projects/project_1.webp";
-// import project2Img from "@assets/images/projects/project_2.webp";
-// import project3Img from "@assets/images/projects/project_3.webp";
-// import project4Img from "@assets/images/projects/project_4.webp";
 import ProjectDescription from "../ProjectDescription";
 import { PROJECTS } from "../../data/projects";
 import Modal from "../Modal";
+import Carousel from "../Carousel";
 
 const ProjectsSection = () => {
     const [selected, setSelected] = useState(null);
-    // const dialogRef = useRef(null);
-
-    // useEffect(() => {
-    //     if (selected) dialogRef.current.showModal();
-    // }, [selected]);
     const listRef = useRef(null);
+    
 
     useEffect(() => {
         if (!window.matchMedia("(hover: none)").matches) return;
@@ -110,7 +103,8 @@ const ProjectsSection = () => {
 
     return (
         <>
-            <ul ref={listRef} className="project-list">
+            {/* <ul ref={listRef} className="project-list"> */}
+            <Carousel listRef={listRef} className="project-list" label="Projects">
                 {PROJECTS.map((project) => (
                     <li key={project.id} className="project-card">
                         <div className="project-card__image">
@@ -145,45 +139,13 @@ const ProjectsSection = () => {
                                         </a>
                                     </li>
                                 ))}
-                                {/* {selected && (
-                                    <li>
-                                        <Modal
-                                            title={selected.title}
-                                            onClose={() => setSelected(null)}
-                                        >
-                                            <p>{selected.desc}</p>
-                                        </Modal>
-                                    </li>
-                                )}{" "} */}
                             </ul>
-                            {/* <>
-                            <dialog
-                                ref={dialogRef}
-                                className="project-dialog"
-                                aria-labelledby="project-dialog-title"
-                                onClose={() => setSelected(null)}
-                                onClick={(e) =>
-                                    e.target === dialogRef.current &&
-                                    dialogRef.current.close()
-                                }
-                            >
-                                <form
-                                    method="dialog"
-                                    className="project-dialog__body"
-                                >
-                                    <h3 id="project-dialog-title">
-                                        {selected?.title}
-                                    </h3>
-                                    <p>{selected?.desc}</p>
-                                    <button>Close</button>
-                                </form>
-                            </dialog>
-                        </> */}
                             <TechStack items={project.tech} />
                         </div>
                     </li>
                 ))}
-            </ul>
+            </Carousel>
+            {/* </ul> */}
             {selected && (
                 <Modal title={selected.title} onClose={() => setSelected(null)}>
                     <p>{selected.desc}</p>
