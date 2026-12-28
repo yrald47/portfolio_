@@ -218,11 +218,11 @@
     border: 1px solid $border;
     border-radius: 0.5rem;
 
-    button {
+    .modal__close {
         margin-top: 1rem;
         padding: 0.5rem 1rem;
         font: inherit;
-        color: $accent;
+        color: $text;
         background: none;
         border: 1px solid $border;
         border-radius: 4px;

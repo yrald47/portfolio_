@@ -32,7 +32,7 @@ const Modal = ({ title, onClose, children }) => {
             <form className="modal__body" onSubmit={(e) => {e.preventDefault(); requestClose();}}>
                 <h3 id={titleId}>{title}</h3>
                 {children}
-                <button>Close</button>
+                <button className="modal__close">Close</button>
             </form>
         </dialog>
     );
