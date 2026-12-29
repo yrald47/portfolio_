@@ -13,10 +13,18 @@
     background-repeat: no-repeat;
     background-position: center;
     position: fixed;
+    top: 0;
+    left: 0;
+    margin: -350px 0 0 -375px; // setengah tinggi dan lebar, supaya berpusat di kursor
+    translate: -100% -100%;
     opacity: 0.5;
     pointer-events: none;
     z-index: 999;
     filter: blur(60px);
+
+    @media (pointer: coarse){
+        display: none;
+    }
 }
 
 .debug-line {

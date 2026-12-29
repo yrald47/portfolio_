@@ -29,3 +29,7 @@ body {
         scale: 0.96;
     }
 }
+
+html, body {
+    overscroll-behavior-x: none;
+}

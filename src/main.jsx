@@ -12,12 +12,13 @@ document.addEventListener("mousemove", (event) => {
     let elem = document.querySelector('.cursor-glow');
     if (elem) {
         // Hitung offset dynamically berdasarkan ukuran actual element
-        let offsetX = elem.offsetWidth / 2;
-        let offsetY = elem.offsetHeight / 2;
-        let mousex = event.clientX - offsetX;
-        let mousey = event.clientY - offsetY;
-        elem.style.left = mousex + 'px';
-        elem.style.top = mousey + 'px';
+        // let offsetX = elem.offsetWidth / 2;
+        // let offsetY = elem.offsetHeight / 2;
+        // let mousex = event.clientX - offsetX;
+        // let mousey = event.clientY - offsetY;
+        // elem.style.left = mousex + 'px';
+        // elem.style.top = mousey + 'px';
+        elem.style.translate = `${event.clientX}px ${event.clientY}px`;
     }
 });
 
