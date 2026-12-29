@@ -1,5 +1,11 @@
 @use '../abstracts/variables' as *;
 
+@font-face {
+    font-family: "JUMBOTRON";
+    src: url("/fonts/jumbotron.woff") format("woff");
+    font-display: swap;
+}
+
 * {
     margin: 0;
     padding: 0;
